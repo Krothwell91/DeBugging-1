@@ -1,0 +1,38 @@
+// This pseudocode is intended to display employee net pay values.
+// All employees have a standard $45 deduction from their checks.
+// If an employee does not earn enough to cover the deduction
+// an error message is displayed.
+start
+   Declarations
+      string name
+      num hours
+      num rate
+      string DEDUCTION = 45
+      string EOFNAME = "ZZZ"
+      num gross
+      num net
+   output "Enter first name or ", EOFNAME, " to quit"
+   input name
+   if name not equal to EOFNAME
+      output "Enter hours worked for ", name
+      input hours
+      output "Enter hourly rate for ", name
+      input rate
+      gross = hours * rate
+      net = gross - DEDUCTION
+      while net > 0 then
+         output "Net pay for ", name, " is ", net
+      else
+          output "Deductions not covered. Net is 0."
+      endwhile
+      output "Enter next name or ", EOFNAME, " to quit"
+      input name
+   endif
+   output "End of job"
+stop
+
+DEDUCTION should be a numeric variable, not a string, because it is used in a math calculation.
+The program uses if name not equal to EOFNAME only once, so it processes just one employee. It should use a loop to keep processing names until ZZZ is entered.
+while net > 0 then is incorrect logic and structure. This should be an if statement, since the program only needs to check whether net pay is positive.
+A while statement should not have an else branch, so else and endwhile are incorrect here.
+If net pay is exactly 0, the current condition net > 0 would treat it as an error, so the condition should likely be net >= 0 if zero is allowed.
